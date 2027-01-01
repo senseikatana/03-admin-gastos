@@ -168,7 +168,7 @@ Maintenance release with 1 change.
 - 🧹 chore: remove temporary performance audit scripts `6c7a634`
 - 🚀 feat: implement expense tracker UI and design system `136f041`
 - 🚀 feat: brand the expense tracker and update dependencies `0b7d217`
-- 🔹 ]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastoschore: configure tailwind and git hooks and initial commit `564df12`
+- 🔹 chore: configure tailwind and git hooks and initial commit `564df12`
 - 🧹 chore: scaffold vite project `6501cf1`
 
 ## [0.0.2] - 2027-01-01
@@ -230,14 +230,14 @@ Highlights: feat: implement expense tracker UI and design system, plus 2 more ch
   - `bun.lock`
   - `index.html`
   - `package.json`
-- 🔹 ]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastoschore: configure tailwind and git hooks and initial commit `564df12`
+- 🔹 chore: configure tailwind and git hooks and initial commit `564df12`
 - 🧹 chore: scaffold vite project `6501cf1`
 
 ## [0.0.1] - 2027-01-01
 
 Maintenance release with 2 changes.
 
-- 🔹 ]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastos]7;file://localhost/home/senseikatana/Projects/cursos/vuejs-nuxt-udemy/03-admin-gastoschore: configure tailwind and git hooks and initial commit `564df12`
+- 🔹 chore: configure tailwind and git hooks and initial commit `564df12`
   - `.husky/pre-commit`
   - `.husky/pre-push`
   - `bun.lock`
