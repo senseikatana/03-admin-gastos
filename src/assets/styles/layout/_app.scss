@@ -1,22 +1,8 @@
-@use '../chore/mixins' as *;
 @use '../chore/variables' as *;
 
+// Contenedor raíz de la aplicación. El shell (cabecera, contenido, pie) vive en
+// `layout/_shell.scss`.
+
 #app {
-  max-width: $container-max-width;
-  margin: 0 auto;
-  padding: $spacing-xl;
-}
-
-@include breakpoint-above($breakpoint-lg) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: $spacing-lg;
-    padding: 0 $spacing-xl;
-  }
+  min-height: 100dvh;
 }

@@ -1,0 +1,100 @@
+@use '../chore/functions' as *;
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+// Estructura general de la aplicación: cabecera, navegación, pie y contenedor.
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+.app-shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: $border-width solid var(--color-border);
+}
+
+.app-shell__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  width: calc(100% - 4rem);
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-block: $spacing-md;
+}
+
+.app-shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: var(--color-heading);
+  font-weight: $font-weight-bold;
+}
+
+.app-shell__mark {
+  display: grid;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+  color: $color-white;
+  font-weight: $font-weight-black;
+}
+
+.app-shell__brand-text {
+  letter-spacing: -0.01em;
+}
+
+.app-shell__nav {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.app-shell__link {
+  padding: 0.6rem 1.2rem;
+  border-radius: $radius-full;
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  transition:
+    color $transition-duration,
+    background-color $transition-duration;
+
+  &:hover {
+    color: var(--color-heading);
+    background-color: var(--color-surface-mute);
+  }
+
+  &.router-link-exact-active {
+    color: var(--color-heading);
+    background-color: var(--color-surface-mute);
+    font-weight: $font-weight-bold;
+  }
+}
+
+.app-shell__footer {
+  margin-top: auto;
+  padding-block: $spacing-2xl;
+  border-top: $border-width solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+
+.app-shell__footer-text {
+  width: calc(100% - 4rem);
+  max-width: $container-max-width;
+  margin-inline: auto;
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+}

@@ -1,0 +1,127 @@
+@use '../chore/variables' as *;
+
+// Planificador de presupuesto: control de importe y reparto por categorías.
+
+.planner {
+  display: grid;
+  gap: $spacing-lg;
+  margin-top: $spacing-xl;
+  padding: $spacing-lg;
+  border: $border-width solid var(--color-border);
+  border-radius: 1.6rem;
+  background: var(--color-surface-soft);
+}
+
+.planner__control {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.planner__label {
+  color: var(--color-heading);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+}
+
+.planner__range {
+  width: 100%;
+  min-height: 4.4rem;
+  accent-color: var(--color-primary-600);
+  cursor: pointer;
+}
+
+.planner__value {
+  color: var(--color-heading);
+  font-size: 2.4rem;
+  font-weight: $font-weight-black;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: $spacing-lg;
+  align-items: center;
+}
+
+.planner__ring {
+  display: grid;
+  place-items: center;
+  width: 16rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.planner__ring-hole {
+  display: grid;
+  place-content: center;
+  gap: 0.2rem;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+  text-align: center;
+}
+
+.planner__ring-label {
+  color: var(--color-text-muted);
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+}
+
+.planner__ring-value {
+  color: var(--color-heading);
+  font-size: 1.8rem;
+  font-weight: $font-weight-black;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__list {
+  display: grid;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planner__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: $spacing-sm;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: $border-width solid var(--color-border);
+}
+
+.planner__item--muted {
+  color: var(--color-text-muted);
+}
+
+.planner__swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.4rem;
+  background: var(--color-border);
+}
+
+.planner__name {
+  color: var(--color-heading);
+  font-weight: $font-weight-medium;
+}
+
+.planner__item--muted .planner__name {
+  color: var(--color-text-muted);
+}
+
+.planner__share {
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__amount {
+  color: var(--color-heading);
+  font-weight: $font-weight-bold;
+  font-variant-numeric: tabular-nums;
+}

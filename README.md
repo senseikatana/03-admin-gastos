@@ -74,6 +74,22 @@ bun test:e2e --debug
 bun lint
 ```
 
+## Estructura de la aplicación
+
+```text
+src/
+├── App.vue                # shell: skip link, cabecera, navegación, pie
+├── views/
+│   ├── HomeView.vue       # portada del proyecto
+│   └── AboutView.vue      # sobre el proyecto
+├── components/home/
+│   ├── AppPreview.vue     # maqueta interactiva de la app (héroe)
+│   └── BudgetPlanner.vue  # planificador de presupuesto
+├── composables/
+│   └── useMoney.ts        # formato monetario con Intl.NumberFormat
+└── assets/styles/         # hoja de estilos principal (ver más abajo)
+```
+
 ## Estilos (SCSS + Tailwind CSS v4)
 
 `src/assets/styles/main.scss` es la hoja principal: se compila a `assets/main.css`
@@ -91,13 +107,18 @@ src/assets/styles/
 │   └── _root.scss         # custom properties + estilos base de etiquetas
 ├── layout/                # estructura de página
 │   ├── _app.scss          # #app
+│   ├── _shell.scss        # cabecera, navegación y pie
 │   ├── _header.scss       # .site-header
 │   ├── _nav.scss          # .site-nav
 │   └── _content.scss      # #main-content
 ├── components/            # estilos por componente
 │   ├── _button.scss
+│   ├── _preview.scss      # vista previa de la app (.preview)
+│   ├── _planner.scss      # planificador de presupuesto (.planner)
 │   ├── _greetings.scss
 │   └── _welcome-item.scss
+├── pages/                 # estilos por página
+│   └── _home.scss         # portada (.home)
 └── utilities/             # utilidades transversales
     ├── _accessibility.scss # .skip-link, .visually-hidden
     └── _typography.scss    # .text-brand, .text-muted, .text-inverse

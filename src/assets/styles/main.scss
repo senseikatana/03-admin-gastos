@@ -5,9 +5,10 @@
 // Orden de carga (importa en cascada en este orden):
 //   1. Tailwind CSS v4 (preflight + utilidades)
 //   2. chore/   — tokens de marca, funciones, mixins, base de elementos
-//   3. layout/  — estructura de página (app, header, nav, contenido)
+//   3. layout/  — estructura de página (shell, header, nav, contenido)
 //   4. components/ — estilos por componente
-//   5. utilities/  — utilidades transversales
+//   5. pages/   — estilos por página
+//   6. utilities/  — utilidades transversales
 // ─────────────────────────────────────────────────────────────────────────────
 
 // 1. Tailwind CSS
@@ -19,15 +20,21 @@
 
 // 3. layout
 @use 'layout/app';
+@use 'layout/shell';
 @use 'layout/header';
 @use 'layout/nav';
 @use 'layout/content';
 
 // 4. components
 @use 'components/button';
+@use 'components/preview';
+@use 'components/planner';
 @use 'components/greetings';
 @use 'components/welcome-item';
 
-// 5. utilities
+// 5. pages
+@use 'pages/home';
+
+// 6. utilities
 @use 'utilities/accessibility';
 @use 'utilities/typography';

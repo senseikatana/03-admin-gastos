@@ -1,29 +1,43 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+
+const NAV = [
+  { to: '/', label: 'Inicio' },
+  { to: '/about', label: 'Sobre el proyecto' },
+]
 </script>
 
 <template>
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-  <header class="site-header">
-    <img
-      alt="Control de Gastos"
-      class="site-header__logo"
-      src="@/assets/logo.svg"
-      width="125"
-      height="125"
-    />
+    <header class="app-shell__header">
+      <div class="app-shell__bar">
+        <RouterLink class="app-shell__brand" to="/">
+          <span class="app-shell__mark" aria-hidden="true">€</span>
+          <span class="app-shell__brand-text">Control de Gastos</span>
+        </RouterLink>
 
-    <div class="site-header__wrapper">
-      <HelloWorld msg="Control de Gastos" />
+        <nav class="app-shell__nav" aria-label="Navegación principal">
+          <RouterLink
+            v-for="item in NAV"
+            :key="item.to"
+            class="app-shell__link"
+            :to="item.to"
+          >
+            {{ item.label }}
+          </RouterLink>
+        </nav>
+      </div>
+    </header>
 
-      <nav class="site-nav" aria-label="Navegación principal">
-        <RouterLink class="site-nav__link" to="/">Inicio</RouterLink>
-        <RouterLink class="site-nav__link" to="/about">Acerca de</RouterLink>
-      </nav>
-    </div>
-  </header>
+    <RouterView />
 
-  <RouterView />
+    <footer class="app-shell__footer">
+      <p class="app-shell__footer-text">
+        Control de Gastos · módulo de Vue 3 con Vite, Composition API, Pinia, Vue Router,
+        Vuetify y Firebase.
+      </p>
+    </footer>
+  </div>
 </template>
