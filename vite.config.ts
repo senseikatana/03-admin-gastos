@@ -12,6 +12,11 @@ export default defineConfig({
     vueJsx(),
     vueDevTools(),
   ],
+  css: {
+    // Lightning CSS colapsa `hsla()` a hex; se usa PostCSS para que la
+    // notación oklch/hsla de la paleta llegue literal al bundle.
+    transformer: 'postcss',
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -19,6 +24,8 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   build: {
+    // esbuild minifica sin reescribir la notación de color (hsla/oklch)
+    cssMinify: 'esbuild',
     rollupOptions: {
       output: {
         // La hoja principal se emite como assets/main.css

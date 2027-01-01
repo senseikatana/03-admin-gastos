@@ -1,3 +1,5 @@
+@use 'palette';
+
 // Brand tokens — single source of truth for the "Control de Gastos" identity.
 // Runtime counterparts (CSS custom properties) live in chore/_root.scss.
 //
@@ -6,33 +8,33 @@
 // Breakpoints use `em` (media queries resolve em/rem against the 16px initial
 // font size, not the root font size): 30em = 480px · 64em = 1024px.
 
-// ── Color palette ────────────────────────────────────────────────────────────
-$color-primary: #2c3e50;
-$color-primary-dark: #1a252f;
-$color-secondary: #34495e;
-
-$color-success: #28a745;
-$color-danger: #dc3545;
-$color-warning: #ffc107;
-$color-info: #17a2b8;
+// ── Color palette (shades 50→900 en chore/_palette.scss) ─────────────────────
+// Branding de Vue: verde #42b883 y azul marino #35495e.
+$color-primary: palette.shade('primary', 500); // verde Vue
+$color-secondary: palette.shade('secondary', 500); // azul marino Vue
+$color-neutral: palette.shade('neutral', 500);
+$color-success: palette.shade('success', 500);
+$color-danger: palette.shade('danger', 500);
+$color-warning: palette.shade('warning', 500);
+$color-info: palette.shade('info', 500);
 
 $color-white: #ffffff;
 $color-black: #181818;
 
-$color-link: #00b981;
-$color-link-hover-bg: rgba(0, 185, 129, 0.2);
+$color-link: $color-primary;
+$color-link-hover-bg: rgba(palette.shade('primary', 500), 0.2);
 $color-focus: #1a73e8;
 
-$color-text: $color-primary;
-$color-text-muted: #6c757d;
+$color-text: $color-secondary;
+$color-text-muted: palette.shade('neutral', 400);
 $color-text-inverse: $color-white;
-$color-heading: $color-primary;
+$color-heading: $color-secondary;
 
 $color-surface: $color-white;
-$color-surface-soft: #f8f8f8;
-$color-surface-mute: #f2f2f2;
-$color-border: #dee2e6;
-$color-border-strong: rgba(60, 60, 60, 0.29);
+$color-surface-soft: palette.shade('neutral', 50);
+$color-surface-mute: palette.shade('neutral', 100);
+$color-border: palette.shade('neutral', 200);
+$color-border-strong: rgba(palette.shade('neutral', 500), 0.29);
 
 // ── Typography ───────────────────────────────────────────────────────────────
 $font-family-base: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,

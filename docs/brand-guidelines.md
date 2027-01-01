@@ -1,8 +1,9 @@
 # Brand Guidelines — Control de Gastos
 
-Fuente de verdad de la identidad visual. Los tokens viven en
-`src/assets/styles/chore/_variables.scss` y se reflejan como custom properties
-en `src/assets/styles/chore/_root.scss`.
+Fuente de verdad de la identidad visual. Las rampas de color viven en
+`src/assets/styles/chore/_palette.scss` (generadas), los tokens semánticos en
+`chore/_variables.scss` y sus equivalentes en tiempo de ejecución como custom
+properties en `chore/_root.scss`.
 
 ## Convención de unidades
 
@@ -26,24 +27,93 @@ Los breakpoints se expresan en `em` porque en media queries `1em` equivale a
 Las alturas de pantalla usan `dvh` (`100dvh`) con fallback `100vh`, para que
 respondan a la barra de direcciones en móviles.
 
-## Paleta
+## Rampas de color (50 → 900)
+
+El branding parte de los colores oficiales de **Vue**: verde `#42b883`
+(primary) y azul marino `#35495e` (secondary). El resto de rampas son
+funcionales.
+
+| Rampa      | Base     | Uso                                  |
+| ---------- | -------- | ------------------------------------ |
+| `primary`  | `#42b883` | Verde Vue — marca, enlaces, acentos  |
+| `secondary`| `#35495e` | Azul marino Vue — texto, encabezados |
+| `neutral`  | `#3f4b5a` | Gris azulado — superficies neutras   |
+| `success`  | `#22c55e` | Confirmaciones, ingresos             |
+| `danger`   | `#ef4444` | Errores, eliminación de gastos       |
+| `warning`  | `#f59e0b` | Alertas                               |
+| `info`     | `#3b82f6` | Información secundaria               |
+
+Cada shade se genera variando luminosidad y croma en espacio **oklch**
+(perceptual, el mismo criterio que Tailwind) alrededor del color base:
+
+```sh
+bun run palette:gen   # regenera chore/_palette.scss
+```
+
+### Notaciones
+
+Cada shade guarda tres formas del mismo color:
+
+| Notación | Uso                                                     |
+| -------- | ------------------------------------------------------- |
+| `hex`    | Operaciones de color Sass; fuente de verdad de Tailwind |
+| `oklch`  | Notación moderna (preferida en navegadores compatibles)  |
+| `hsla`   | Respaldo universal                                       |
+
+En `:root` (`chore/_root.scss`) cada shade se declara **dos veces**:
+
+```css
+:root {
+  --color-primary-500: hsla(153.1, 47.2%, 49%, 1); /* respaldo */
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --color-primary-500: oklch(70.25% 0.132 160.37); /* moderno */
+  }
+}
+```
+
+No se puede confiar en la cascada simple (`--x: oklch(...)` seguido de
+`--x: hsla(...)`): en una custom property el valor `oklch(...)` se guarda como
+texto aunque el navegador no lo entienda, y al sustituirlo quedaría un token
+inválido en lugar del color de respaldo.
+
+> Lightning CSS (integrado en Tailwind y Vite) colapsa `hsla()` a hex. Para que
+> la notación llegue al bundle sin reescribirse, `postcss.config.mjs` usa
+> `optimize: false` y `vite.config.ts` minifica el CSS con esbuild
+> (`build.cssMinify: 'esbuild'`), que no toca las funciones de color.
+
+### Tokens semánticos
+
+Apuntan al shade 500 de cada rampa:
+
+| Token             | Custom property        | Valor      |
+| ----------------- | ---------------------- | ---------- |
+| `color-primary`   | `--color-primary`      | `#42b883`  |
+| `color-secondary` | `--color-secondary`    | `#35495e`  |
+| `color-neutral`   | `--color-neutral`      | `#3f4b5a`  |
+| `color-success`   | `--color-success`      | `#22c55e`  |
+| `color-danger`    | `--color-danger`       | `#ef4444`  |
+| `color-warning`   | `--color-warning`      | `#f59e0b`  |
+| `color-info`      | `--color-info`         | `#3b82f6`  |
+
+Y neutros de interfaz:
 
 | Token                | Valor     | Uso                                            |
 | -------------------- | --------- | ---------------------------------------------- |
-| `color-primary`      | `#2c3e50` | Encabezados, texto principal, marca            |
-| `color-primary-dark` | `#1a252f` | Estados activos / superficies oscuras           |
-| `color-secondary`    | `#34495e` | Acentos secundarios                             |
-| `color-success`      | `#28a745` | Confirmaciones, ingresos                        |
-| `color-danger`       | `#dc3545` | Errores, eliminación de gastos                  |
-| `color-warning`      | `#ffc107` | Alertas                                          |
-| `color-info`         | `#17a2b8` | Información secundaria                          |
-| `color-link`         | `#00b981` | Enlaces y elementos de marca                    |
 | `color-focus`        | `#1a73e8` | Anillo de foco visible                          |
+| `color-text`         | `#35495e` | Texto principal                                 |
+| `color-text-muted`   | `#6c757d` | Texto secundario                                |
+| `color-text-inverse` | `#ffffff` | Texto sobre superficies oscuras                 |
 | `color-surface`      | `#ffffff` | Fondo de página (oscuro: `#181818`)             |
+| `color-surface-soft` | `#f8f8f8` | Tarjetas y zonas suaves                         |
+| `color-surface-mute` | `#f2f2f2` | Zonas apagadas                                  |
 | `color-border`       | `#dee2e6` | Bordes de tarjetas y separadores                |
 
 Modo oscuro vía `prefers-color-scheme`: las superficies y los textos se
-redefinen en `chore/_root.scss`, manteniendo la misma jerarquía de marca.
+redefinen en `chore/_root.scss`, manteniendo la misma jerarquía de marca. Los
+enlaces pasan a `--color-primary-300` para conservar el contraste.
 
 ## Tipografía
 
@@ -68,6 +138,6 @@ Escala de espaciado en `0.4 / 0.8 / 1.6 / 2.4 / 3.2 / 4.8 rem`
   `outline-offset: 0.2rem`.
 - Las transiciones enumeran propiedades explícitas (nunca `transition: all`) y
   se desactivan bajo `prefers-reduced-motion: reduce`.
-- Tailwind expone los tokens de marca como utilidades (`bg-primary`,
+- Tailwind expone los tokens de marca como utilidades (`bg-primary-500`,
   `text-muted`, `rounded-md`) mediante `@theme` en `chore/_theme.scss`, con la
   escala de Tailwind reescalada a la raíz de 10px.

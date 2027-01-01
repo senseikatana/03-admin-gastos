@@ -1,23 +1,37 @@
+@use 'sass:map';
 @use 'sass:meta';
+@use 'palette';
 @use 'variables' as *;
 
 // Puente entre los tokens de marca y las utilidades de Tailwind CSS v4.
-// Permite usar clases como `bg-primary`, `text-muted`, `rounded-md` o `font-sans`.
+// Permite usar clases como `bg-primary-500`, `text-primary`, `rounded-md`.
 //
 // La raíz es 10px (1rem = 10px), por lo que la escala por defecto de Tailwind
 // (pensada para 16px) se reescala aquí para conservar el mismo tamaño visual.
+//
+// Los valores de la rampa se declaran como hex (fuente de verdad para las
+// operaciones de Tailwind) mientras que en `:root` se redefinen sin capa con
+// la notación oklch/hsla: lo que no está en `@layer` siempre gana.
 
 @theme {
-  --color-primary: #{$color-primary};
-  --color-primary-dark: #{$color-primary-dark};
-  --color-secondary: #{$color-secondary};
-  --color-success: #{$color-success};
-  --color-danger: #{$color-danger};
-  --color-warning: #{$color-warning};
-  --color-info: #{$color-info};
-  --color-link: #{$color-link};
-  --color-focus: #{$color-focus};
+  @each $name, $ramp in palette.$palette {
+    @each $step, $value in $ramp {
+      --color-#{$name}-#{$step}: #{map.get($value, 'hex')};
+    }
+  }
 
+  // Alias semánticos (shade 500)
+  --color-primary: #{palette.shade('primary', 500, 'hex')};
+  --color-secondary: #{palette.shade('secondary', 500, 'hex')};
+  --color-neutral: #{palette.shade('neutral', 500, 'hex')};
+  --color-success: #{palette.shade('success', 500, 'hex')};
+  --color-danger: #{palette.shade('danger', 500, 'hex')};
+  --color-warning: #{palette.shade('warning', 500, 'hex')};
+  --color-info: #{palette.shade('info', 500, 'hex')};
+
+  // Tokens de interfaz (no forman rampa: son valores fijos de marca)
+  --color-link: #{palette.shade('primary', 500, 'hex')};
+  --color-focus: #{$color-focus};
   --color-surface: #{$color-surface};
   --color-surface-soft: #{$color-surface-soft};
   --color-surface-mute: #{$color-surface-mute};
@@ -25,6 +39,7 @@
   --color-text: #{$color-text};
   --color-text-muted: #{$color-text-muted};
   --color-text-inverse: #{$color-text-inverse};
+  --color-heading: #{$color-heading};
 
   --font-sans: #{meta.inspect($font-family-base)};
   --font-mono: #{meta.inspect($font-family-mono)};

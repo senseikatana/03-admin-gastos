@@ -1,0 +1,112 @@
+@use 'sass:map';
+
+// Paleta de marca — rampas 50→900 generadas en oklch con respaldo hsla.
+// Generado por `bun run palette:gen`; no editar a mano.
+//
+// El shade 500 es siempre el color de marca exacto; el resto se deriva de él
+// variando luminosidad y croma en espacio oklch (perceptual, como Tailwind).
+//
+// Formato de cada entrada: (hex, oklch, hsla).
+//   hex  → color Sass (operaciones de color, fuente de verdad para Tailwind)
+//   oklch → cadena literal (notación moderna, no la evalúa Sass)
+//   hsla → cadena literal (respaldo para navegadores sin oklch)
+
+$palette: (
+  // verde Vue — base #42b883
+  primary: (
+    50: (hex: #f1fff7, oklch: "oklch(0.9875 0.0178 162.16)", hsla: "hsla(147, 100%, 97.3%, 1)"),
+    100: (hex: #d8f4e4, oklch: "oklch(0.9425 0.037 160.37)", hsla: "hsla(145.4, 56.8%, 90.2%, 1)"),
+    200: (hex: #b4e2c8, oklch: "oklch(0.8725 0.0594 160.37)", hsla: "hsla(146.4, 44%, 79.5%, 1)"),
+    300: (hex: #85cea7, oklch: "oklch(0.7925 0.0924 160.37)", hsla: "hsla(148.5, 42.9%, 66.4%, 1)"),
+    400: (hex: #5dc191, oklch: "oklch(0.7375 0.1188 160.37)", hsla: "hsla(150.9, 44.7%, 56.1%, 1)"),
+    500: (hex: #42b883, oklch: "oklch(0.7025 0.132 160.37)", hsla: "hsla(153.1, 47.2%, 49%, 1)"),
+    600: (hex: #2ba16f, oklch: "oklch(0.6325 0.128 160.37)", hsla: "hsla(154.6, 57.9%, 40%, 1)"),
+    700: (hex: #1a8a5d, oklch: "oklch(0.5625 0.1188 160.37)", hsla: "hsla(155.9, 68.3%, 32.2%, 1)"),
+    800: (hex: #16764f, oklch: "oklch(0.5025 0.1056 160.37)", hsla: "hsla(155.7, 68.8%, 27.4%, 1)"),
+    900: (hex: #126241, oklch: "oklch(0.4425 0.0924 160.37)", hsla: "hsla(155.5, 69.6%, 22.8%, 1)"),
+  ),
+  // azul marino Vue — base #35495e
+  secondary: (
+    50: (hex: #9b9ea2, oklch: "oklch(0.6977 0.0066 250.18)", hsla: "hsla(211.2, 3.6%, 62%, 1)"),
+    100: (hex: #868c93, oklch: "oklch(0.6377 0.0122 250.18)", hsla: "hsla(211.2, 5.6%, 55.1%, 1)"),
+    200: (hex: #6e7882, oklch: "oklch(0.5677 0.0197 250.18)", hsla: "hsla(211.1, 8.3%, 47.2%, 1)"),
+    300: (hex: #536171, oklch: "oklch(0.4877 0.0306 250.18)", hsla: "hsla(211, 15.3%, 38.4%, 1)"),
+    400: (hex: #405266, oklch: "oklch(0.4327 0.0393 250.18)", hsla: "hsla(210.8, 22.6%, 32.5%, 1)"),
+    500: (hex: #35495e, oklch: "oklch(0.3977 0.0437 250.18)", hsla: "hsla(210.7, 27.9%, 28.8%, 1)"),
+    600: (hex: #24364a, oklch: "oklch(0.3277 0.0424 250.18)", hsla: "hsla(210.6, 34.8%, 21.5%, 1)"),
+    700: (hex: #142536, oklch: "oklch(0.2577 0.0393 250.18)", hsla: "hsla(210.4, 45.5%, 14.5%, 1)"),
+    800: (hex: #081625, oklch: "oklch(0.1977 0.035 250.18)", hsla: "hsla(210.2, 62.7%, 8.8%, 1)"),
+    900: (hex: #020915, oklch: "oklch(0.1377 0.0306 250.18)", hsla: "hsla(216.1, 85.7%, 4.4%, 1)"),
+  ),
+  // gris azulado
+  neutral: (
+    50: (hex: #f8f9fa, oklch: "oklch(0.9816 0.0017 247.84)", hsla: "hsla(210, 16.7%, 97.6%, 1)"),
+    100: (hex: #f1f3f5, oklch: "oklch(0.9632 0.0034 247.86)", hsla: "hsla(210, 16.7%, 95.3%, 1)"),
+    200: (hex: #e3e6ea, oklch: "oklch(0.9238 0.0063 255.48)", hsla: "hsla(214.3, 14.3%, 90.4%, 1)"),
+    300: (hex: #cfd4da, oklch: "oklch(0.8678 0.0099 252.82)", hsla: "hsla(212.7, 12.9%, 83.3%, 1)"),
+    400: (hex: #a9b0b8, oklch: "oklch(0.7541 0.0139 251.6)", hsla: "hsla(212, 9.6%, 69.2%, 1)"),
+    500: (hex: #6c757d, oklch: "oklch(0.5575 0.0165 244.89)", hsla: "hsla(208.2, 7.3%, 45.7%, 1)"),
+    600: (hex: #5a626b, oklch: "oklch(0.4924 0.0175 251.31)", hsla: "hsla(211.8, 8.6%, 38.6%, 1)"),
+    700: (hex: #495059, oklch: "oklch(0.4283 0.0174 254.72)", hsla: "hsla(213.8, 9.9%, 31.8%, 1)"),
+    800: (hex: #343a40, oklch: "oklch(0.3451 0.0133 248.21)", hsla: "hsla(210, 10.3%, 22.7%, 1)"),
+    900: (hex: #212529, oklch: "oklch(0.2621 0.0095 248.19)", hsla: "hsla(210, 10.8%, 14.5%, 1)"),
+  ),
+  // éxito — base #22c55e
+  success: (
+    50: (hex: #effff2, oklch: "oklch(0.9845 0.0243 150.44)", hsla: "hsla(129.9, 100%, 96.9%, 1)"),
+    100: (hex: #dafee0, oklch: "oklch(0.9627 0.0538 149.58)", hsla: "hsla(129.2, 92.5%, 92.5%, 1)"),
+    200: (hex: #b4ecbd, oklch: "oklch(0.8927 0.0864 149.58)", hsla: "hsla(130.4, 60.3%, 81.5%, 1)"),
+    300: (hex: #7eda92, oklch: "oklch(0.8127 0.1344 149.58)", hsla: "hsla(133, 55.4%, 67.5%, 1)"),
+    400: (hex: #4dce71, oklch: "oklch(0.7577 0.1728 149.58)", hsla: "hsla(137, 56.7%, 55.5%, 1)"),
+    500: (hex: #22c55e, oklch: "oklch(0.7227 0.192 149.58)", hsla: "hsla(142.1, 70.6%, 45.3%, 1)"),
+    600: (hex: #00ad4b, oklch: "oklch(0.6541 0.1842 149.08)", hsla: "hsla(145.9, 100%, 34%, 1)"),
+    700: (hex: #00963c, oklch: "oklch(0.5859 0.1682 148.32)", hsla: "hsla(144.1, 100%, 29.3%, 1)"),
+    800: (hex: #008133, oklch: "oklch(0.5251 0.1501 148.5)", hsla: "hsla(143.9, 100%, 25.2%, 1)"),
+    900: (hex: #006c2b, oklch: "oklch(0.4644 0.1319 148.73)", hsla: "hsla(143.7, 100%, 21.2%, 1)"),
+  ),
+  // error — base #ef4444
+  danger: (
+    50: (hex: #ffe3e0, oklch: "oklch(0.9368 0.0312 25.33)", hsla: "hsla(6, 97.7%, 93.8%, 1)"),
+    100: (hex: #fbc8c3, oklch: "oklch(0.8768 0.0582 25.33)", hsla: "hsla(5.7, 87%, 87.4%, 1)"),
+    200: (hex: #f7a9a1, oklch: "oklch(0.8068 0.0935 25.33)", hsla: "hsla(5.2, 83.6%, 79.9%, 1)"),
+    300: (hex: #f47f77, oklch: "oklch(0.7268 0.1455 25.33)", hsla: "hsla(3.8, 85.6%, 71.2%, 1)"),
+    400: (hex: #f35c57, oklch: "oklch(0.6718 0.1871 25.33)", hsla: "hsla(1.9, 86.9%, 64.7%, 1)"),
+    500: (hex: #ef4444, oklch: "oklch(0.6368 0.2078 25.33)", hsla: "hsla(360, 84.2%, 60.2%, 1)"),
+    600: (hex: #d32d32, oklch: "oklch(0.5668 0.2016 25.33)", hsla: "hsla(358.3, 65.5%, 50.2%, 1)"),
+    700: (hex: #b51a23, oklch: "oklch(0.4968 0.1871 25.33)", hsla: "hsla(356.5, 74.9%, 40.5%, 1)"),
+    800: (hex: #98121b, oklch: "oklch(0.4368 0.1663 25.33)", hsla: "hsla(356, 78.9%, 33.4%, 1)"),
+    900: (hex: #7d0a13, oklch: "oklch(0.3768 0.1455 25.33)", hsla: "hsla(355.3, 85.2%, 26.5%, 1)"),
+  ),
+  // aviso — base #f59e0b
+  warning: (
+    50: (hex: #fff9ea, oklch: "oklch(0.9836 0.0207 89.87)", hsla: "hsla(43.7, 100%, 95.9%, 1)"),
+    100: (hex: #fff8e0, oklch: "oklch(0.9781 0.0323 93.39)", hsla: "hsla(46.4, 100%, 93.9%, 1)"),
+    200: (hex: #ffe3b5, oklch: "oklch(0.9275 0.0667 79.78)", hsla: "hsla(37.2, 100%, 85.5%, 1)"),
+    300: (hex: #ffc37a, oklch: "oklch(0.8565 0.1139 71.06)", hsla: "hsla(33.1, 100%, 73.8%, 1)"),
+    400: (hex: #fbac43, oklch: "oklch(0.8036 0.1482 70.08)", hsla: "hsla(34.3, 95.8%, 62.4%, 1)"),
+    500: (hex: #f59e0b, oklch: "oklch(0.7686 0.1647 70.08)", hsla: "hsla(37.7, 92.1%, 50.2%, 1)"),
+    600: (hex: #db8900, oklch: "oklch(0.6994 0.1535 67.97)", hsla: "hsla(37.4, 100%, 43%, 1)"),
+    700: (hex: #c07500, oklch: "oklch(0.6298 0.1394 66.75)", hsla: "hsla(36.6, 100%, 37.7%, 1)"),
+    800: (hex: #a76600, oklch: "oklch(0.5694 0.1254 67.44)", hsla: "hsla(36.7, 100%, 32.7%, 1)"),
+    900: (hex: #8f5800, oklch: "oklch(0.5091 0.1115 68.31)", hsla: "hsla(36.8, 100%, 28%, 1)"),
+  ),
+  // información — base #3b82f6
+  info: (
+    50: (hex: #dbe6f9, oklch: "oklch(0.9231 0.0282 259.81)", hsla: "hsla(216.9, 71.5%, 91.7%, 1)"),
+    100: (hex: #bed3f5, oklch: "oklch(0.8631 0.0526 259.81)", hsla: "hsla(216.9, 74%, 85.4%, 1)"),
+    200: (hex: #9cbdf2, oklch: "oklch(0.7931 0.0846 259.81)", hsla: "hsla(217, 77.4%, 78.1%, 1)"),
+    300: (hex: #70a2f4, oklch: "oklch(0.7131 0.1316 259.81)", hsla: "hsla(217.2, 85.8%, 69.9%, 1)"),
+    400: (hex: #4f8ff7, oklch: "oklch(0.6581 0.1692 259.81)", hsla: "hsla(217.3, 91.6%, 64%, 1)"),
+    500: (hex: #3b82f6, oklch: "oklch(0.6231 0.188 259.81)", hsla: "hsla(217.2, 91.2%, 59.8%, 1)"),
+    600: (hex: #286cdb, oklch: "oklch(0.5531 0.1824 259.81)", hsla: "hsla(217, 71%, 50.7%, 1)"),
+    700: (hex: #1958bc, oklch: "oklch(0.4831 0.1692 259.81)", hsla: "hsla(216.8, 76.2%, 41.8%, 1)"),
+    800: (hex: #12489e, oklch: "oklch(0.4231 0.1504 259.81)", hsla: "hsla(216.7, 79.7%, 34.5%, 1)"),
+    900: (hex: #0b3981, oklch: "oklch(0.3631 0.1316 259.81)", hsla: "hsla(216.6, 84.9%, 27.4%, 1)"),
+  ),
+);
+
+/// Accede a un shade de la paleta.
+/// $notation: `hex` (color Sass), `oklch` o `hsla` (cadenas CSS).
+@function shade($name, $step: 500, $notation: 'hex') {
+  @return map.get($palette, $name, $step, $notation);
+}

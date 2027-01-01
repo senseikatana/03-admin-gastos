@@ -83,8 +83,9 @@ en el build. Todo lo demás son parciales organized por función:
 src/assets/styles/
 ├── main.scss              # punto de entrada (@use de todos los parciales)
 ├── chore/                 # base transversal
+│   ├── _palette.scss      # rampas 50→900 (hex + oklch + hsla) — generado
 │   ├── _variables.scss    # tokens de marca (fuente de verdad)
-│   ├── _functions.scss    # funciones Sass (rem, alpha)
+│   ├── _functions.scss    # funciones Sass (rem, px, alpha)
 │   ├── _mixins.scss       # mixins (breakpoints, focus ring, surface)
 │   ├── _theme.scss        # puente de tokens hacia Tailwind (@theme)
 │   └── _root.scss         # custom properties + estilos base de etiquetas
@@ -112,6 +113,26 @@ Reglas:
   y `em` para breakpoints (en media queries 1em = 16px: 30em = 480px,
   64em = 1024px).
 - Tailwind se carga primero (`@use 'tailwindcss'`), de modo que las utilidades
-  disponibles son `bg-primary`, `text-muted`, `rounded-md`, etc.
+  disponibles son `bg-primary-500`, `text-muted`, `rounded-md`, etc.
 - La identidad visual (paleta, tipografía, uso) está documentada en
   [`docs/brand-guidelines.md`](docs/brand-guidelines.md).
+
+### Paleta
+
+Las rampas 50→900 viven en `chore/_palette.scss` y se regeneran con:
+
+```sh
+bun run palette:gen
+```
+
+El generador (`scripts/palette.gen.mjs`) parte de los colores de marca (verde
+`#42b883` y azul marino `#35495e` de Vue) y deriva cada shade en espacio
+`oklch` (perceptual), guardando las tres notaciones: `hex` (operaciones Sass
+y fuente de verdad para Tailwind), `oklch` (moderna) y `hsla` (respaldo).
+
+En `:root` cada shade se declara dos veces: primero en `hsla()` y, dentro de
+`@supports (color: oklch(0 0 0))`, en `oklch()`. Así los navegadores sin
+soporte oklch conservan el color. Para que esa notación llegue al bundle sin
+reescribirse, `postcss.config.mjs` desactiva la pasada de Lightning CSS de
+Tailwind (`optimize: false`) y el minificado CSS lo hace esbuild
+(`build.cssMinify: 'esbuild'`), que no colapsa las funciones de color.

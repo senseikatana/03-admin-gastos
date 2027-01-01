@@ -1,19 +1,44 @@
+@use 'sass:map';
+@use 'sass:string';
 @use 'functions' as *;
 @use 'mixins' as *;
+@use 'palette';
 @use 'variables' as *;
 
 // ── Runtime brand tokens (CSS custom properties) ─────────────────────────────
+//
+// Las rampas se declaran dos veces a propósito:
+//   1. `:root` con notación `hsla` → valor de respaldo universally soportado.
+//   2. `@supports (color: oklch(...))` con `oklch` → notación moderna.
+//
+// No se puede confiar en la cascada simple (`--x: oklch(...)` seguido de
+// `--x: hsla(...)`): en una custom property el valor `oklch(...)` se guarda
+// como texto aunque el navegador no lo entienda, y al sustituirlo quedaría un
+// token inválido en lugar del color de respaldo.
+//
+// Estas declaraciones van SIN `@layer`: lo que no está en capas siempre gana
+// sobre la capa `theme` que Tailwind genera desde `chore/_theme.scss`.
+
 :root {
   color-scheme: light;
 
-  --color-primary: #{$color-primary};
-  --color-primary-dark: #{$color-primary-dark};
-  --color-secondary: #{$color-secondary};
-  --color-success: #{$color-success};
-  --color-danger: #{$color-danger};
-  --color-warning: #{$color-warning};
-  --color-info: #{$color-info};
-  --color-link: #{$color-link};
+  // Rampas 50→900 (respaldo hsla)
+  @each $name, $ramp in palette.$palette {
+    @each $step, $value in $ramp {
+      --color-#{$name}-#{$step}: #{string.unquote(map.get($value, 'hsla'))};
+    }
+  }
+
+  // Alias semánticos → shade 500 de cada rampa
+  --color-primary: var(--color-primary-500);
+  --color-secondary: var(--color-secondary-500);
+  --color-neutral: var(--color-neutral-500);
+  --color-success: var(--color-success-500);
+  --color-danger: var(--color-danger-500);
+  --color-warning: var(--color-warning-500);
+  --color-info: var(--color-info-500);
+
+  --color-link: var(--color-primary);
   --color-focus: #{$color-focus};
 
   --color-text: #{$color-text};
@@ -30,19 +55,33 @@
   --section-gap: #{$section-gap};
 }
 
+@supports (color: oklch(0 0 0)) {
+  :root {
+    // Rampas 50→900 (notación moderna)
+    @each $name, $ramp in palette.$palette {
+      @each $step, $value in $ramp {
+        --color-#{$name}-#{$step}: #{string.unquote(map.get($value, 'oklch'))};
+      }
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --color-text: #{$color-white};
-    --color-text-muted: rgba(235, 235, 235, 0.64);
-    --color-heading: #{$color-white};
+    --color-text: var(--color-neutral-100);
+    --color-text-muted: var(--color-neutral-400);
+    --color-heading: var(--color-neutral-50);
 
-    --color-surface: #{$color-black};
-    --color-surface-soft: #{$color-black};
-    --color-surface-mute: #282828;
-    --color-border: rgba(84, 84, 84, 0.48);
-    --color-border-strong: rgba(84, 84, 84, 0.65);
+    --color-surface: var(--color-neutral-900);
+    --color-surface-soft: var(--color-neutral-800);
+    --color-surface-mute: var(--color-neutral-700);
+    --color-border: var(--color-neutral-700);
+    --color-border-strong: var(--color-neutral-600);
+
+    // En oscuro la marca se apoya en shades más claros para mantener contraste
+    --color-link: var(--color-primary-300);
   }
 }
 
