@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import vueDevTools from 'vite-plugin-vue-devtools'
 
 import { scssJitRefresh } from './build/scss-jit/index.mjs'
 
@@ -12,7 +11,6 @@ export default defineConfig({
   plugins: [
     vue(),
     vueJsx(),
-    vueDevTools(),
     // El CSS depende del contenido (`.vue`/`.html`): hay que repodarlo cuando cambia.
     scssJitRefresh(),
   ],
