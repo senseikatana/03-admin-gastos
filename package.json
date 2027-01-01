@@ -1,6 +1,6 @@
 {
   "name": "03-admin-gastos",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "private": false,
   "type": "module",
   "scripts": {
@@ -17,6 +17,7 @@
     "lint:paths": "node scripts/paths.gen.mjs --check",
     "lint:barrels": "node scripts/barrel.gen.mjs --check",
     "format": "oxfmt src/",
+    "generate": "run-s \"paths:gen\" \"barrels:gen\" \"palette:gen\" \"styles:list\" \"styles:css\"",
     "paths:gen": "node scripts/paths.gen.mjs",
     "barrels:gen": "node scripts/barrel.gen.mjs",
     "palette:gen": "node scripts/palette.gen.mjs",

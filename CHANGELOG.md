@@ -7,6 +7,145 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.0.4] - 2027-01-01
+
+Highlights: feat: add grid utilities, generated aliases, and money helpers, plus 7 more changes.
+
+- 🚀 feat: add grid utilities, generated aliases, and money helpers `a74ae7d`
+  - `@types/money.ts`
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/brand-guidelines.md`
+  - `package.json`
+  - `paths.config.mjs`
+  - `scripts/barrel.gen.mjs`
+  - `scripts/paths.gen.mjs`
+  - `src/App.vue`
+  - `src/assets/styles/chore/_mixins.scss`
+  - `src/assets/styles/chore/_root.scss`
+  - `src/assets/styles/chore/_variables.scss`
+  - `src/assets/styles/main.scss`
+  - `src/assets/styles/utilities/_grid.scss`
+  - `src/components/TheWelcome.vue`
+  - `src/components/__tests__/HelloWorld.spec.ts`
+  - `src/components/__tests__/home.spec.ts`
+  - `src/components/home/AppPreview.vue`
+  - `src/components/home/BudgetPlanner.vue`
+  - `src/components/home/index.ts`
+  - `src/components/icons/index.ts`
+  - `src/components/index.ts`
+  - `src/composables/index.ts`
+  - `src/composables/useMoney.ts`
+  - `src/lib/__tests__/utils.spec.ts`
+  - `src/lib/index.ts`
+  - `src/lib/utils.ts`
+  - `src/main.ts`
+  - `src/router/index.ts`
+  - `src/views/AboutView.vue`
+  - `src/views/HomeView.vue`
+  - `src/views/index.ts`
+  - `tsconfig.app.json`
+  - `tsconfig.node.json`
+  - `vite.config.ts`
+- 📦 build: move JIT tooling to scripts, clean dist before each build `94252d5`
+  - `README.md`
+  - `build/scss-jit/index.mjs`
+  - `build/scss-jit/plugin.mjs`
+  - `build/scss-jit/prune.mjs`
+  - `build/scss-jit/scan.mjs`
+  - `build/scss-jit/selectors.mjs`
+  - `build/scss-jit/vite.mjs`
+  - `bun.lock`
+  - `package.json`
+  - `postcss.config.mjs`
+  - `scripts/palette.gen.mjs`
+  - `scripts/scss-jit/index.mjs`
+  - `scripts/scss-jit/plugin.mjs`
+  - `scripts/scss-jit/prune.mjs`
+  - `scripts/scss-jit/scan.mjs`
+  - `scripts/scss-jit/selectors.mjs`
+  - `scripts/scss-jit/vite.mjs`
+  - `scripts/styles-css.mjs`
+  - `scripts/styles-list.mjs`
+  - `tsconfig.node.json`
+  - `vite.config.ts`
+- ♻️ refactor: remove vite-plugin-vue-devtools and update font handling `245c0b8`
+  - `bun.lock`
+  - `package.json`
+  - `public/fonts/lato-900.woff2`
+  - `src/assets/styles/chore/_fonts.scss`
+- ⚡ perf(assets): self-host fonts and optimize static assets `02f9e6b`
+  - `index.html`
+  - `public/apple-touch-icon.png`
+  - `public/favicon.ico`
+  - `public/favicon.svg`
+  - `public/fonts/lato-400.woff2`
+  - `public/fonts/lato-700.woff2`
+  - `src/assets/img/cerrar.svg`
+  - `src/assets/img/grafico.jpg`
+  - `src/assets/img/grafico.webp`
+  - `src/assets/img/icono_ahorro.svg`
+  - `src/assets/img/icono_casa.svg`
+  - `src/assets/img/icono_comida.svg`
+  - `src/assets/img/icono_gastos.svg`
+  - `src/assets/img/icono_ocio.svg`
+  - `src/assets/img/icono_salud.svg`
+  - `src/assets/img/icono_suscripciones.svg`
+  - `src/assets/img/nuevo-gasto.svg`
+  - `src/assets/logo.svg`
+  - `src/assets/styles/chore/_fonts.scss`
+  - `src/assets/styles/main.scss`
+  - `vite.config.ts`
+- 🧪 test(home): avoid undefined assertions in preview spec `7654220`
+  - `src/components/__tests__/home.spec.ts`
+- 🚀 feat(home): add creative landing page with interactive app preview and budget planner `659a6d1`
+  - `README.md`
+  - `src/App.vue`
+  - `src/assets/styles/components/_button.scss`
+  - `src/assets/styles/components/_planner.scss`
+  - `src/assets/styles/components/_preview.scss`
+  - `src/assets/styles/layout/_app.scss`
+  - `src/assets/styles/layout/_content.scss`
+  - `src/assets/styles/layout/_shell.scss`
+  - `src/assets/styles/main.scss`
+  - `src/assets/styles/pages/_home.scss`
+  - `src/components/__tests__/home.spec.ts`
+  - `src/components/home/AppPreview.vue`
+  - `src/components/home/BudgetPlanner.vue`
+  - `src/composables/useMoney.ts`
+  - `src/views/AboutView.vue`
+  - `src/views/HomeView.vue`
+- 🚀 feat(styles): add JIT compiler and style catalogue for SCSS `875dc9f`
+  - `README.md`
+  - `build/scss-jit/index.mjs`
+  - `build/scss-jit/plugin.mjs`
+  - `build/scss-jit/prune.mjs`
+  - `build/scss-jit/scan.mjs`
+  - `build/scss-jit/selectors.mjs`
+  - `build/scss-jit/vite.mjs`
+  - `docs/brand-guidelines.md`
+  - `package.json`
+  - `postcss.config.mjs`
+  - `scripts/styles-css.mjs`
+  - `scripts/styles-list.mjs`
+  - `src/assets/styles/chore/_root.scss`
+  - `src/assets/styles/layout/_content.scss`
+  - `tsconfig.node.json`
+  - `vite.config.ts`
+- 🚀 feat(styles): add brand color ramps 50-900 with oklch/hsla notation `99b8912`
+  - `README.md`
+  - `bun.lock`
+  - `docs/brand-guidelines.md`
+  - `package.json`
+  - `postcss.config.mjs`
+  - `scripts/palette.gen.mjs`
+  - `src/assets/styles/chore/_functions.scss`
+  - `src/assets/styles/chore/_palette.scss`
+  - `src/assets/styles/chore/_root.scss`
+  - `src/assets/styles/chore/_theme.scss`
+  - `src/assets/styles/chore/_variables.scss`
+  - `vite.config.ts`
+
 ## [0.0.3] - 2027-01-01
 
 Maintenance release with 1 change.
