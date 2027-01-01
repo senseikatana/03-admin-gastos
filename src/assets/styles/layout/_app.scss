@@ -4,7 +4,7 @@
 #app {
   max-width: $container-max-width;
   margin: 0 auto;
-  padding: $spacing-lg;
+  padding: $spacing-xl;
 }
 
 @include breakpoint-above($breakpoint-lg) {
@@ -17,6 +17,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: $spacing-lg;
-    padding: 0 $spacing-lg;
+    padding: 0 $spacing-xl;
   }
 }

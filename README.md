@@ -107,6 +107,10 @@ Reglas:
 - Los estilos globales viven en los parciales; los componentes `.vue` no
   llevan `<style>` salvo casos aislados.
 - Cada parcial importa lo que necesita con `@use '../chore/variables' as *;`.
+- **Unidades relativas**: `html { font-size: 10px }` → 1rem = 10px. Se usa
+  `rem` en todo (0.4rem = 4px, 1.6rem = 16px), `dvh` para alturas de pantalla
+  y `em` para breakpoints (en media queries 1em = 16px: 30em = 480px,
+  64em = 1024px).
 - Tailwind se carga primero (`@use 'tailwindcss'`), de modo que las utilidades
   disponibles son `bg-primary`, `text-muted`, `rounded-md`, etc.
 - La identidad visual (paleta, tipografía, uso) está documentada en

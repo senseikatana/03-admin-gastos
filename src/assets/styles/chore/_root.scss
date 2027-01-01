@@ -56,7 +56,8 @@
 }
 
 html {
-  font-size: 100%;
+  // Raíz de 10px: 1rem = 10px (2.4rem = 24px). Equivalente relativo: 62.5%.
+  font-size: 10px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08);
   scroll-behavior: smooth;
@@ -70,6 +71,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--color-text);
   background: var(--color-surface);
   font-family: $font-family-base;
@@ -79,8 +81,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition:
-    color 0.5s,
-    background-color 0.5s;
+    color $transition-duration-slow,
+    background-color $transition-duration-slow;
 }
 
 h1,
@@ -90,7 +92,7 @@ h4,
 h5,
 h6 {
   font-weight: $font-weight-medium;
-  line-height: 1.25;
+  line-height: $line-height-heading;
   text-wrap: balance;
 }
 
@@ -129,7 +131,7 @@ samp {
 
 ul,
 ol {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 2rem;
 }
 
 // ── Focus ────────────────────────────────────────────────────────────────────

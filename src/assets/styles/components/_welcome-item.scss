@@ -1,3 +1,4 @@
+@use '../chore/functions' as *;
 @use '../chore/mixins' as *;
 @use '../chore/variables' as *;
 
@@ -11,8 +12,8 @@
   display: flex;
   place-items: center;
   place-content: center;
-  width: 32px;
-  height: 32px;
+  width: rem(32);
+  height: rem(32);
   flex-shrink: 0;
 
   color: var(--color-text);
@@ -27,44 +28,44 @@
 .welcome-item__title {
   font-size: $font-size-lg;
   font-weight: $font-weight-medium;
-  margin-bottom: 0.4rem;
+  margin-bottom: $spacing-xs;
   color: var(--color-heading);
 }
 
 @include breakpoint-above($breakpoint-lg) {
   .welcome-item {
     margin-top: 0;
-    padding: 0.4rem 0 $spacing-md calc(var(--section-gap) / 2);
+    padding: $spacing-xs 0 $spacing-md calc(var(--section-gap) / 2);
   }
 
   .welcome-item__icon {
-    top: calc(50% - 25px);
-    left: -26px;
+    top: calc(50% - 2.5rem);
+    left: -2.6rem;
     position: absolute;
-    border: 1px solid var(--color-border);
+    border: $border-width solid var(--color-border);
     background: var(--color-surface);
     border-radius: $radius-md;
-    width: 50px;
-    height: 50px;
+    width: rem(50);
+    height: rem(50);
   }
 
   // Línea de conexión entre los elementos de la lista
   .welcome-item::before,
   .welcome-item::after {
     content: ' ';
-    border-left: 1px solid var(--color-border);
+    border-left: $border-width solid var(--color-border);
     position: absolute;
     left: 0;
   }
 
   .welcome-item::before {
-    bottom: calc(50% + 25px);
-    height: calc(50% - 25px);
+    bottom: calc(50% + 2.5rem);
+    height: calc(50% - 2.5rem);
   }
 
   .welcome-item::after {
-    top: calc(50% + 25px);
-    height: calc(50% - 25px);
+    top: calc(50% + 2.5rem);
+    height: calc(50% - 2.5rem);
   }
 
   .welcome-item:first-of-type::before {

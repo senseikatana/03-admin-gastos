@@ -5,7 +5,7 @@
   align-items: center;
   gap: $spacing-xs;
   padding: $spacing-sm $spacing-md;
-  border: 1px solid transparent;
+  border: $border-width solid transparent;
   border-radius: $radius-sm;
   font-weight: $font-weight-medium;
   cursor: pointer;
@@ -16,7 +16,7 @@
 }
 
 .btn--link {
-  padding: 3px;
+  padding: 0.3rem;
   border: 0;
   background: transparent;
   color: inherit;

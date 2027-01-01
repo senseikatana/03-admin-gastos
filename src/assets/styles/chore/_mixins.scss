@@ -1,8 +1,9 @@
 @use 'variables' as *;
 
-/// Aplica estilos desde un breakpoint hacia abajo.
+/// Aplica estilos hasta un breakpoint (exclusive) hacia abajo.
+/// Los breakpoints son `em`: en media queries 1em equivale a 16px.
 @mixin breakpoint-below($breakpoint) {
-  @media (max-width: #{$breakpoint - 0.02px}) {
+  @media (max-width: #{$breakpoint - 0.02em}) {
     @content;
   }
 }
@@ -25,10 +26,10 @@
 /// Oculta visualmente sin perder lectura para technologies asistivas.
 @mixin visually-hidden {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.1rem;
+  height: 0.1rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.1rem;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -38,6 +39,6 @@
 /// Tarjeta de superficie reutilizable.
 @mixin surface($background: $color-surface-soft) {
   background: $background;
-  border: 1px solid $color-border;
+  border: $border-width solid $color-border;
   border-radius: $radius-md;
 }

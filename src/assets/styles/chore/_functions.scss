@@ -2,9 +2,15 @@
 @use 'sass:math';
 @use 'variables' as *;
 
-/// Convierte píxeles a rem usando 16px como base.
-@function rem($px, $base: 16px) {
+/// Convierte píxeles a rem usando la raíz de 10px (`html { font-size: 10px }`).
+/// La base es adimensional para evitar conversiones de unidades inválidas.
+@function rem($px, $base: 10) {
   @return math.div($px, $base) * 1rem;
+}
+
+/// Convierte rem a píxeles de forma relativa a la raíz configurada.
+@function px($value, $base: 10px) {
+  @return math.div($value, 1rem) * $base;
 }
 
 /// Aplica transparencia a un color hexadecimal.
