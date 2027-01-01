@@ -1,5 +1,5 @@
-import { writeFileSync } from 'node:fs'
 import Color from 'colorjs.io'
+import { writeFileSync } from 'node:fs'
 
 // Genera src/assets/styles/chore/_palette.scss con rampas 50→900.
 //

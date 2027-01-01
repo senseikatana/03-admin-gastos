@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 
-import { scssJitRefresh } from './build/scss-jit/index.mjs'
+import { scssJitRefresh } from './scripts/scss-jit/index.mjs'
 
 // https://vite.dev/config/
 export default defineConfig({

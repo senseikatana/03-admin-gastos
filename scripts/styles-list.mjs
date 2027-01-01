@@ -15,8 +15,8 @@ import process from 'node:process'
 import postcss from 'postcss'
 import * as sass from 'sass'
 
-import { parseSelector } from '../build/scss-jit/selectors.mjs'
-import { DEFAULT_CONTENT, findContentFiles, readContent } from '../build/scss-jit/scan.mjs'
+import { parseSelector } from './scss-jit/selectors.mjs'
+import { DEFAULT_CONTENT, findContentFiles, readContent } from './scss-jit/scan.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const ENTRY = resolve(ROOT, 'src/assets/styles/main.scss')

@@ -1,4 +1,4 @@
-# 03-admin-gastos
+# Administrador de gastos - Udemy con Vue 3 + Vite + Tailwind CSS (Codigo Con Juan Pablo De la torre)
 
 This template should help get you started developing with Vue 3 in Vite.
 
@@ -42,6 +42,19 @@ bun dev
 ```sh
 bun run build
 ```
+
+### Build y salida
+
+`bun run build` limpia y regenera `dist/` en cada ejecución:
+
+```sh
+bun run build        # clean (rimraf) + type-check + vite build
+bun run clean        # borra dist/ y la caché de Vite
+bun run build-only   # solo vite build (sin limpiar ni type-check)
+bun run preview      # sirve dist/ (usa --bypass-lock si ya hay un preview vivo)
+```
+
+Todo lo generado vive en `dist/`; el código del tooling vive en `scripts/`.
 
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
@@ -123,7 +136,7 @@ src/assets/styles/
     ├── _accessibility.scss # .skip-link, .visually-hidden
     └── _typography.scss    # .text-brand, .text-muted, .text-inverse
 
-build/scss-jit/             # motor JIT del SCSS (podado por contenido)
+scripts/scss-jit/            # motor JIT del SCSS (podado por contenido)
 ├── plugin.mjs              # plugin de PostCSS que poda las reglas sin uso
 ├── prune.mjs               # poda del AST de PostCSS
 ├── scan.mjs                # escaneo del contenido (.vue/.html)
@@ -170,7 +183,7 @@ El CSS ofuscado/minificado es el de producción: `bun run build`.
 Detalles del motor:
 
 - El contenido se lee de `index.html`, `src/**/*.vue` y `src/**/*.html`
-  (`DEFAULT_CONTENT` en `build/scss-jit/scan.mjs`).
+  (`DEFAULT_CONTENT` en `scripts/scss-jit/scan.mjs`).
 - Una regla se conserva si alguna de sus clases/ids aparece en el contenido;
   las reglas de elemento (`body`, `a`, `*`) se conservan siempre.
 - Las capas (`@layer`) no se tocan: ahí vive Tailwind, que ya aplica su JIT.
@@ -196,3 +209,8 @@ soporte oklch conservan el color. Para que esa notación llegue al bundle sin
 reescribirse, `postcss.config.mjs` desactiva la pasada de Lightning CSS de
 Tailwind (`optimize: false`) y el minificado CSS lo hace esbuild
 (`build.cssMinify: 'esbuild'`), que no colapsa las funciones de color.
+
+En desarrollo, Vite compila el SCSS y recarga el CSS por HMR sin intervención
+manual. El plugin `scss-jit:refresh` solo invalida los estilos cuando cambia
+un archivo de contenido (`.vue`/`.html`), porque el CSS no los importa y Vite
+no puede saber que el resultado del podado ha cambiado.

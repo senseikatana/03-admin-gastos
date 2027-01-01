@@ -7,7 +7,7 @@
     "cypress.config.*",
     "playwright.config.*",
     "eslint.config.*",
-    "build/**/*"
+    "scripts/**/*"
   ],
   "compilerOptions": {
     // Most tools use transpilation instead of Node.js's native type-stripping.
@@ -15,7 +15,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    // El motor del JIT (build/scss-jit) está en JavaScript.
+    // El motor del JIT (scripts/scss-jit) está en JavaScript.
     "allowJs": true,
 
     // Include Node.js types and avoid accidentally including other `@types/*` packages.

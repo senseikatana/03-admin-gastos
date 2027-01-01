@@ -15,7 +15,7 @@ import tailwindcss from '@tailwindcss/postcss'
 import postcss from 'postcss'
 import * as sass from 'sass'
 
-import { scssJit } from '../build/scss-jit/index.mjs'
+import { scssJit } from './scss-jit/index.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const ENTRY = resolve(ROOT, 'src/assets/styles/main.scss')
