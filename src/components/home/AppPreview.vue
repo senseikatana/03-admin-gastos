@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMoney } from '../../composables/useMoney'
+import { useMoney } from '@/composables/useMoney'
 
 interface Transaction {
   name: string
@@ -61,7 +61,7 @@ const activeKey = ref<PreviewKey>('gastos')
 const preview = computed(() => PREVIEWS[activeKey.value])
 const peak = computed(() => Math.max(...preview.value.series))
 
-const { format } = useMoney()
+const format = (amount: number) => useMoney(amount)
 
 /** Altura de cada barra del mini gráfico, en porcentaje del máximo. */
 function barHeight(value: number): string {

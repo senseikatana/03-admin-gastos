@@ -2,15 +2,22 @@ import { describe, expect, it } from 'vitest'
 
 import { mount } from '@vue/test-utils'
 
-import AppPreview from '../home/AppPreview.vue'
-import BudgetPlanner from '../home/BudgetPlanner.vue'
-import { useMoney } from '../../composables/useMoney'
+import AppPreview from '@/components/home/AppPreview.vue'
+import BudgetPlanner from '@/components/home/BudgetPlanner.vue'
+import { useMoney } from '@/composables/useMoney'
 
 describe('useMoney', () => {
   it('formatea importes con el formato local', () => {
-    const { format } = useMoney()
+    expect(useMoney(1234.5)).toBe('1234,50\u00A0\u20AC')
+  })
 
-    expect(format(1234.5)).toBe('1234,50\u00A0\u20AC')
+  it('devuelve el fallback para importes no finitos', () => {
+    expect(useMoney(Number.NaN)).toBe('—')
+    expect(useMoney(Number.POSITIVE_INFINITY)).toBe('—')
+  })
+
+  it('devuelve el fallback si Intl rechaza la configuración', () => {
+    expect(useMoney(1234.5, 'en_US' as never)).toBe('—')
   })
 })
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMoney } from '../../composables/useMoney'
+import { useMoney } from '@/composables/useMoney'
 
 interface Category {
   name: string
@@ -32,7 +32,9 @@ const allocations = computed(() =>
   })),
 )
 
-const leftover = computed(() => budget.value - allocations.value.reduce((sum, item) => sum + item.amount, 0))
+const leftover = computed(
+  () => budget.value - allocations.value.reduce((sum, item) => sum + item.amount, 0),
+)
 
 /** Gradiente cónico del anillo: cada categoría ocupa su porcentaje. */
 const ring = computed(() => {
@@ -49,7 +51,7 @@ const ring = computed(() => {
   return `conic-gradient(${stops.join(', ')})`
 })
 
-const { format } = useMoney()
+const format = (amount: number) => useMoney(amount)
 </script>
 
 <template>
@@ -65,7 +67,7 @@ const { format } = useMoney()
         :min="MIN_BUDGET"
         :max="MAX_BUDGET"
         :step="STEP"
-      >
+      />
       <output class="planner__value" for="planner-budget">{{ format(budget) }}</output>
     </div>
 
@@ -79,7 +81,11 @@ const { format } = useMoney()
 
       <ul class="planner__list">
         <li v-for="category in allocations" :key="category.name" class="planner__item">
-          <span class="planner__swatch" :style="{ background: category.color }" aria-hidden="true" />
+          <span
+            class="planner__swatch"
+            :style="{ background: category.color }"
+            aria-hidden="true"
+          />
           <span class="planner__name">{{ category.name }}</span>
           <span class="planner__share">{{ category.share }} %</span>
           <span class="planner__amount">{{ format(category.amount) }}</span>

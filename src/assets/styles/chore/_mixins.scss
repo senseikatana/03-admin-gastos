@@ -1,3 +1,4 @@
+@use 'sass:string';
 @use 'variables' as *;
 
 /// Aplica estilos hasta un breakpoint (exclusive) hacia abajo.
@@ -41,4 +42,113 @@
   background: $background;
   border: $border-width solid $color-border;
   border-radius: $radius-md;
+}
+
+// ── Grid CSS ──────────────────────────────────────────────────────────────────
+// Mixins del sistema de rejilla (referencia: curso de Grid CSS, jonmircha.com).
+
+/// Convierte el elemento en contenedor grid.
+@mixin grid-container($display: grid) {
+  display: $display;
+}
+
+/// Define las pistas explícitas de columnas y/o filas.
+/// @param {List|String|null} $columns - Medidas de las pistas de columna.
+@mixin grid-template($columns: null, $rows: null) {
+  @if $columns {
+    grid-template-columns: $columns;
+  }
+
+  @if $rows {
+    grid-template-rows: $rows;
+  }
+}
+
+/// Repite un patrón de pistas `repeat($count, $pattern)`.
+@mixin grid-repeat($count, $pattern) {
+  grid-template-columns: repeat($count, $pattern);
+}
+
+/// Rejilla fluida: las columnas se ajustan al espacio disponible.
+/// Usa `min(100%, $min)` para que nunca desborde en pantallas estrechas.
+@mixin grid-auto-fit($min: $grid-min-card, $gap: $grid-gap-md) {
+  grid-template-columns: repeat(auto-fit, minmax(grid-min-width($min), 1fr));
+  gap: $gap;
+}
+
+/// Igual que `grid-auto-fit`, pero conserva las columnas vacías (`auto-fill`).
+@mixin grid-auto-fill($min: $grid-min-card, $gap: $grid-gap-md) {
+  grid-template-columns: repeat(auto-fill, minmax(grid-min-width($min), 1fr));
+  gap: $gap;
+}
+
+/// Coloca al elemento en un área nombrada de `grid-template-areas`.
+@mixin grid-area($name) {
+  grid-area: $name;
+}
+
+/// Superpone todos los hijos en la misma celda (imagen + texto, por ejemplo).
+@mixin grid-overlay {
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/// Hereda las pistas del grid padre (`subgrid`).
+@mixin grid-subgrid($rows: true, $columns: true) {
+  @if $rows {
+    grid-template-rows: subgrid;
+  }
+
+  @if $columns {
+    grid-template-columns: subgrid;
+  }
+}
+
+/// Alineación de los ítems dentro de su celda (`justify-items` / `align-items`).
+@mixin grid-items($justify: stretch, $align: stretch) {
+  justify-items: $justify;
+  align-items: $align;
+}
+
+/// Alineación de las pistas dentro del contenedor (`justify-content` / `align-content`).
+@mixin grid-content($justify: normal, $align: normal) {
+  justify-content: $justify;
+  align-content: $align;
+}
+
+/// Flujo de colocación automática de los ítems sin posición explícita.
+@mixin grid-flow($direction: row, $dense: false) {
+  @if $dense {
+    grid-auto-flow: #{$direction} dense;
+  } @else {
+    grid-auto-flow: $direction;
+  }
+}
+
+/// Define las áreas con nombre del grid.
+/// Cada fila es una cadena con los nombres separados por espacios; un punto
+/// (`.`) deja la celda vacía.
+/// @example
+/// @include grid-areas('cabecera cabecera', 'lateral principal', 'pie pie');
+@mixin grid-areas($rows...) {
+  grid-template-areas: #{grid-areas-value($rows)};
+}
+
+/// Convierte una lista de filas en un valor válido de `grid-template-areas`.
+/// @example grid-areas-value(('cabecera cabecera', 'pie pie')) → "cabecera cabecera" "pie pie"
+@function grid-areas-value($rows) {
+  $value: '';
+
+  @each $row in $rows {
+    $value: $value + '"' + $row + '" ';
+  }
+
+  @return string.unquote($value);
+}
+
+/// `min(100%, $width)` en CSS plano: Sass no puede calcular `min()` con
+/// unidades heterogéneas (`%` y `rem`), así que se emite como texto.
+@function grid-min-width($width) {
+  @return string.unquote('min(100%, #{$width})');
 }

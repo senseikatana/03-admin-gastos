@@ -1,35 +1,31 @@
+import type { Currencies, Locales } from '~/@types/money'
+
+const FALLBACK = '—'
+
 /**
- * Formateo de moneda con `Intl.NumberFormat`.
- *
- * Se usa `Intl` en lugar de `toFixed` para respetar el formato local
- * (separador de miles, símbolo de euro y decimales) sin escribir a mano
- * ningún patrón.
+ * Formatea un importe con `Intl.NumberFormat` según el idioma y moneda.
  */
-const FORMATTERS = new Map<string, Intl.NumberFormat>()
-
-/** Devuelve (y cachea) el formateador para el idioma y moneda indicados. */
-function formatter(locale: string, currency: string): Intl.NumberFormat {
-  const key = `${locale}:${currency}`
-
-  let cached = FORMATTERS.get(key)
-
-  if (!cached) {
-    cached = new Intl.NumberFormat(locale, { style: 'currency', currency })
-    FORMATTERS.set(key, cached)
+export function useMoney(
+  amount: number,
+  locale: Locales = 'es-ES',
+  currency: Currencies = 'EUR',
+): string {
+  if (!Number.isFinite(amount)) {
+    return FALLBACK
   }
 
-  return cached
-}
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 2,
+      minimumFractionDigits: 2,
+    }).format(amount)
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return FALLBACK
+    }
 
-/**
- * Composable de formato monetario.
- *
- * @example
- * const { format } = useMoney()
- * format(1234.5) // "1234,50 €"
- */
-export function useMoney(locale = 'es-ES', currency = 'EUR') {
-  return {
-    format: (value: number): string => formatter(locale, currency).format(value),
+    throw error
   }
 }

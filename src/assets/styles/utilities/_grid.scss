@@ -1,0 +1,132 @@
+@use '../chore/mixins' as *;
+
+// Utilidades transversales de Grid CSS.
+// Referencia: curso de Grid CSS (jonmircha.com/grid).
+//
+// Los valores salen de los tokens de rejilla (`--grid-gap-*`, `--grid-min-*`),
+// así que el ritmo visual se ajusta en un único sitio (`chore/_root.scss`).
+//
+// Convenciones:
+//   .grid-layout*  → el contenedor (define las pistas)
+//   .grid-item-*   → la posición de un hijo dentro del contenedor
+//   .grid-gap-*    → la separación entre pistas
+
+// ── Contenedor ────────────────────────────────────────────────────────────────
+
+// Convierte el elemento en contenedor grid.
+.grid-layout {
+  @include grid-container;
+}
+
+// Igual que `.grid-layout`, pero en línea (mide lo que su contenido).
+.grid-layout--inline {
+  @include grid-container(inline-grid);
+}
+
+// ── Separación entre pistas ───────────────────────────────────────────────────
+
+.grid-gap--xs {
+  gap: var(--grid-gap-xs);
+}
+
+.grid-gap--sm {
+  gap: var(--grid-gap-sm);
+}
+
+.grid-gap--md {
+  gap: var(--grid-gap-md);
+}
+
+.grid-gap--lg {
+  gap: var(--grid-gap-lg);
+}
+
+.grid-gap--xl {
+  gap: var(--grid-gap-xl);
+}
+
+// ── Pistas explícitas ─────────────────────────────────────────────────────────
+
+// Columnas iguales y fluidas: se ajustan al espacio sin media queries.
+.grid-track--card {
+  @include grid-auto-fit(var(--grid-min-card), var(--grid-gap-md));
+}
+
+// Igual que `.grid-track--card`, pero deja las columnas vacías en su sitio.
+.grid-track--fill {
+  @include grid-auto-fill(var(--grid-min-card), var(--grid-gap-md));
+}
+
+// Columnas fluidas con un mínimo más ancho (formularios, paneles).
+.grid-track--field {
+  @include grid-auto-fit(var(--grid-min-field), var(--grid-gap-md));
+}
+
+// Columnas fluidas con un mínimo de panel lateral.
+.grid-track--sidebar {
+  @include grid-auto-fit(var(--grid-min-sidebar), var(--grid-gap-md));
+}
+
+// Dos columnas: barra lateral + contenido principal.
+.grid-track--split {
+  grid-template-columns: var(--grid-min-sidebar) minmax(0, 1fr);
+  gap: var(--grid-gap-lg);
+}
+
+// ── Flujo de colocación ───────────────────────────────────────────────────────
+
+.grid-flow--row {
+  @include grid-flow(row);
+}
+
+.grid-flow--column {
+  @include grid-flow(column);
+}
+
+// Rellena los huecos que dejan los ítems que abarcan varias pistas.
+.grid-flow--dense {
+  @include grid-flow(row, dense);
+}
+
+// ── Posición de los ítems ──────────────────────────────────────────────────────
+
+// El ítem ocupa toda la fila (de la primera a la última línea).
+.grid-item--full {
+  grid-column: 1 / -1;
+}
+
+// El ítem se alinea dentro de su celda.
+.grid-item--start {
+  justify-self: start;
+}
+
+.grid-item--center {
+  justify-self: center;
+}
+
+.grid-item--end {
+  justify-self: end;
+}
+
+.grid-item--stretch {
+  justify-self: stretch;
+}
+
+// ── Superposición ─────────────────────────────────────────────────────────────
+
+// Todos los hijos comparten la misma celda (imagen + texto encima).
+.grid-overlay {
+  @include grid-overlay;
+}
+
+// El hijo superpuesto que queda por encima.
+.grid-overlay__top {
+  z-index: 1;
+}
+
+// ── Anidación ─────────────────────────────────────────────────────────────────
+
+// El hijo hereda las pistas del grid padre.
+.grid-subgrid {
+  @include grid-subgrid(rows, false);
+}

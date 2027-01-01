@@ -20,8 +20,8 @@ const STACK = [
       <p class="about__eyebrow">Módulo 05 · Proyecto real</p>
       <h1 class="about__title">Control de Gastos</h1>
       <p class="about__lead">
-        La aplicación que construyes durante el módulo: un gestor de gastos con
-        presupuesto por categorías, resumen mensual y persistencia en la nube.
+        La aplicación que construyes durante el módulo: un gestor de gastos con presupuesto por
+        categorías, resumen mensual y persistencia en la nube.
       </p>
 
       <h2 class="about__subtitle">Con qué la construyes</h2>

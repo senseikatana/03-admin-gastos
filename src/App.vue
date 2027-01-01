@@ -19,12 +19,7 @@ const NAV = [
         </RouterLink>
 
         <nav class="app-shell__nav" aria-label="Navegación principal">
-          <RouterLink
-            v-for="item in NAV"
-            :key="item.to"
-            class="app-shell__link"
-            :to="item.to"
-          >
+          <RouterLink v-for="item in NAV" :key="item.to" class="app-shell__link" :to="item.to">
             {{ item.label }}
           </RouterLink>
         </nav>
@@ -35,8 +30,8 @@ const NAV = [
 
     <footer class="app-shell__footer">
       <p class="app-shell__footer-text">
-        Control de Gastos · módulo de Vue 3 con Vite, Composition API, Pinia, Vue Router,
-        Vuetify y Firebase.
+        Control de Gastos · módulo de Vue 3 con Vite, Composition API, Pinia, Vue Router, Vuetify y
+        Firebase.
       </p>
     </footer>
   </div>

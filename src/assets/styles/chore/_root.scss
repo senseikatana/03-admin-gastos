@@ -53,6 +53,17 @@
   --color-border-strong: #{$color-border-strong};
 
   --section-gap: #{$section-gap};
+
+  // Grid
+  --grid-gap-xs: #{$grid-gap-xs};
+  --grid-gap-sm: #{$grid-gap-sm};
+  --grid-gap-md: #{$grid-gap-md};
+  --grid-gap-lg: #{$grid-gap-lg};
+  --grid-gap-xl: #{$grid-gap-xl};
+
+  --grid-min-card: #{$grid-min-card};
+  --grid-min-field: #{$grid-min-field};
+  --grid-min-sidebar: #{$grid-min-sidebar};
 }
 
 @supports (color: oklch(0 0 0)) {

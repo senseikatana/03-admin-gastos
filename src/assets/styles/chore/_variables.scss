@@ -37,10 +37,12 @@ $color-border: palette.shade('neutral', 200);
 $color-border-strong: rgba(palette.shade('neutral', 500), 0.29);
 
 // ── Typography ───────────────────────────────────────────────────────────────
-$font-family-base: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-  Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-$font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono',
-  'Courier New', monospace;
+$font-family-base:
+  'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+  'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+$font-family-mono:
+  ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+  monospace;
 
 $font-size-xs: 1.2rem; // 12px
 $font-size-sm: 1.4rem; // 14px
@@ -79,6 +81,19 @@ $breakpoint-sm: 30em; // 480px
 $breakpoint-md: 48em; // 768px
 $breakpoint-lg: 64em; // 1024px
 $breakpoint-xl: 80em; // 1280px
+
+// ── Grid ──────────────────────────────────────────────────────────────────────
+// Tokens del sistema de rejilla (referencia: curso de Grid CSS, jonmircha.com).
+$grid-gap-xs: $spacing-xs; // 4px
+$grid-gap-sm: $spacing-sm; // 8px
+$grid-gap-md: $spacing-md; // 16px
+$grid-gap-lg: $spacing-lg; // 24px
+$grid-gap-xl: $spacing-xl; // 32px
+
+// Ancho mínimo de pista en las rejillas fluidas (repeat(auto-fit, minmax(…)).
+$grid-min-card: 16rem; // 160px
+$grid-min-field: 24rem; // 240px
+$grid-min-sidebar: 20rem; // 200px
 
 // ── Layout & focus ───────────────────────────────────────────────────────────
 $container-max-width: 128rem; // 1280px

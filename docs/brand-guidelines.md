@@ -158,6 +158,55 @@ Escala de espaciado en `0.4 / 0.8 / 1.6 / 2.4 / 3.2 / 4.8 rem`
 (`$spacing-xs` … `$spacing-2xl`). Radios: `0.4rem` (`sm`), `0.8rem` (`md`),
 `1.6rem` (`lg`), `999.9rem` (`full`). Bordes: `0.1rem` (`$border-width`).
 
+## Grid
+
+Sistema de rejilla basado en el curso de Grid CSS de jonmircha.com. Los tokens
+viven en `chore/_variables.scss` y sus equivalentes en tiempo de ejecución en
+`chore/_root.scss`.
+
+### Tokens
+
+| Token               | Valor  | Uso                                       |
+| ------------------- | ------ | ----------------------------------------- |
+| `--grid-gap-xs`     | 0.4rem | Separación mínima entre pistas            |
+| `--grid-gap-sm`     | 0.8rem | Separación pequeña                        |
+| `--grid-gap-md`     | 1.6rem | Separación por defecto                    |
+| `--grid-gap-lg`     | 2.4rem | Separación amplia                         |
+| `--grid-gap-xl`     | 3.2rem | Separación máxima                         |
+| `--grid-min-card`   | 16rem  | Ancho mínimo de una tarjeta en rejilla    |
+| `--grid-min-field`  | 24rem  | Ancho mínimo de un campo de formulario    |
+| `--grid-min-sidebar`| 20rem  | Ancho mínimo de una barra lateral         |
+
+### Clases
+
+| Clase                | Qué hace                                                     |
+| -------------------- | ------------------------------------------------------------ |
+| `.grid-layout`       | Convierte el elemento en contenedor grid                      |
+| `.grid-layout--inline` | Contenedor grid en línea                                   |
+| `.grid-track--card`  | Columnas fluidas (`auto-fit`) con mínimo de tarjeta           |
+| `.grid-track--fill`  | Igual que `--card` pero conserva columnas vacías (`auto-fill`)|
+| `.grid-track--field` | Columnas fluidas con mínimo de campo                         |
+| `.grid-track--sidebar`| Columnas fluidas con mínimo de barra lateral                |
+| `.grid-track--split` | Barra lateral + contenido (`minmax(0, 1fr)`)                |
+| `.grid-gap--*`       | Separación entre pistas                                      |
+| `.grid-flow--*`      | `row`, `column` o `dense`                                    |
+| `.grid-item--full`   | El ítem ocupa toda la fila (`1 / -1`)                         |
+| `.grid-item--*`      | Alineación del ítem dentro de su celda                       |
+| `.grid-overlay`      | Superpone a los hijos en la misma celda                      |
+| `.grid-subgrid`      | El hijo hereda las pistas del grid padre                     |
+
+### Mixins
+
+En `chore/_mixins.scss`: `grid-container`, `grid-template`, `grid-repeat`,
+`grid-auto-fit`, `grid-auto-fill`, `grid-area`, `grid-areas`, `grid-overlay`,
+`grid-subgrid`, `grid-items`, `grid-content` y `grid-flow`.
+
+```scss
+.pagina {
+  @include grid-areas('cabecera cabecera', 'lateral principal', 'pie pie');
+}
+```
+
 ## Uso
 
 - El logo (`src/assets/logo.svg`) declara `width`/`height` en el HTML para

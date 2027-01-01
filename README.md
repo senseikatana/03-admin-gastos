@@ -48,8 +48,7 @@ bun run build
 `bun run build` limpia y regenera `dist/` en cada ejecución:
 
 ```sh
-bun run build        # clean (rimraf) + type-check + vite build
-bun run clean        # borra dist/ y la caché de Vite
+bun run build        # rimraf (borra dist/ y la caché de Vite) + type-check + vite build
 bun run build-only   # solo vite build (sin limpiar ni type-check)
 bun run preview      # sirve dist/ (usa --bypass-lock si ya hay un preview vivo)
 ```
@@ -103,6 +102,34 @@ src/
 └── assets/styles/         # hoja de estilos principal (ver más abajo)
 ```
 
+## Imports y barrels
+
+Las rutas relativas (`../../composables/useMoney`) son frágiles: al mover un
+archivo hay que actualizar cada import. El proyecto usa alias gestionados:
+
+| Alias | Apunta a          | Uso                                       |
+| ----- | ----------------- | ----------------------------------------- |
+| `@/*` | `src/*`           | Código de la aplicación                   |
+| `~/*` | raíz del proyecto | Tipos compartidos (`~/@types/money`)      |
+
+`paths.config.mjs` es la **única fuente de verdad**: `vite.config.ts` lo
+consume como `resolve.alias` y `bun run paths:gen` replica los alias en
+`compilerOptions.paths` de `tsconfig.app.json` (TypeScript, Volar y el editor).
+
+```sh
+bun run paths:gen      # sincroniza tsconfig.app.json con paths.config.mjs
+bun run barrels:gen    # regenera los index.ts (barrels) de src/
+```
+
+Los barrels (`src/composables/index.ts`, `src/components/index.ts`…) reexportan
+el contenido de cada carpeta para poder importar desde la raíz del módulo. Los
+genera `scripts/barrel.gen.mjs` a partir del contenido real de los archivos,
+así que no hay nada que mantener a mano.
+
+Ambos generadores son deterministas y se verifican en el lint
+(`lint:paths` y `lint:barrels` fallan si alguien edita a mano un archivo
+generado o añade un alias sin sincronizar el `tsconfig`).
+
 ## Estilos (SCSS + Tailwind CSS v4)
 
 `src/assets/styles/main.scss` es la hoja principal: se compila a `assets/main.css`
@@ -115,7 +142,7 @@ src/assets/styles/
 │   ├── _palette.scss      # rampas 50→900 (hex + oklch + hsla) — generado
 │   ├── _variables.scss    # tokens de marca (fuente de verdad)
 │   ├── _functions.scss    # funciones Sass (rem, px, alpha)
-│   ├── _mixins.scss       # mixins (breakpoints, focus ring, surface)
+│   ├── _mixins.scss       # mixins (breakpoints, focus ring, surface, grid)
 │   ├── _theme.scss        # puente de tokens hacia Tailwind (@theme)
 │   └── _root.scss         # custom properties + estilos base de etiquetas
 ├── layout/                # estructura de página
@@ -134,7 +161,8 @@ src/assets/styles/
 │   └── _home.scss         # portada (.home)
 └── utilities/             # utilidades transversales
     ├── _accessibility.scss # .skip-link, .visually-hidden
-    └── _typography.scss    # .text-brand, .text-muted, .text-inverse
+    ├── _typography.scss    # .text-brand, .text-muted, .text-inverse
+    └── _grid.scss          # .grid-layout, .grid-track--*, .grid-gap--*
 
 scripts/scss-jit/            # motor JIT del SCSS (podado por contenido)
 ├── plugin.mjs              # plugin de PostCSS que poda las reglas sin uso

@@ -1,9 +1,10 @@
 import { fileURLToPath, URL } from 'node:url'
 
-import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
+import { defineConfig } from 'vite'
 
+import { aliases } from './paths.config.mjs'
 import { scssJitRefresh } from './scripts/scss-jit/index.mjs'
 
 // https://vite.dev/config/
@@ -20,9 +21,14 @@ export default defineConfig({
     transformer: 'postcss',
   },
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+    // Los alias viven en `paths.config.mjs` (fuente única) y se replican en
+    // `tsconfig.app.json` con `bun run paths:gen`.
+    alias: Object.fromEntries(
+      Object.entries(aliases).map(([alias, dir]) => [
+        alias,
+        fileURLToPath(new URL(dir, import.meta.url)),
+      ]),
+    ),
     tsconfigPaths: true,
   },
   build: {

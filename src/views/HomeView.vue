@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
-import AppPreview from '../components/home/AppPreview.vue'
-import BudgetPlanner from '../components/home/BudgetPlanner.vue'
+import AppPreview from '@/components/home/AppPreview.vue'
+import BudgetPlanner from '@/components/home/BudgetPlanner.vue'
 
 interface StackItem {
   tag: string
@@ -106,9 +106,9 @@ const STATS = [
           <p class="home-hero__eyebrow">Módulo 05 · Proyecto real con Vite y Vue</p>
           <h1 class="home-hero__title">Control de Gastos</h1>
           <p class="home-hero__lead">
-            Aplicación real para llevar tus gastos, presupuesto y ahorro bajo control.
-            Construida paso a paso con Vue 3, Composition API, Pinia, Vue Router, Vuetify,
-            Firebase, composables y APIs REST.
+            Aplicación real para llevar tus gastos, presupuesto y ahorro bajo control. Construida
+            paso a paso con Vue 3, Composition API, Pinia, Vue Router, Vuetify, Firebase,
+            composables y APIs REST.
           </p>
 
           <div class="home-hero__actions">
@@ -136,8 +136,8 @@ const STATS = [
         <p class="home-section__eyebrow">El stack</p>
         <h2 id="home-stack-title" class="home-section__title">Nueve piezas, una sola app</h2>
         <p class="home-section__lead">
-          Cada lección añade una pieza al proyecto: la UI nace con Vue y SFC, los datos
-          viajan con Pinia y las APIs, y Firebase cierra el circuito con autenticación.
+          Cada lección añade una pieza al proyecto: la UI nace con Vue y SFC, los datos viajan con
+          Pinia y las APIs, y Firebase cierra el circuito con autenticación.
         </p>
       </header>
 
@@ -151,14 +151,18 @@ const STATS = [
     </section>
 
     <!-- ── Planificador + características ───────────────────────────────── -->
-    <section id="planificador" class="home-section home-section--planner" aria-labelledby="home-planner-title">
+    <section
+      id="planificador"
+      class="home-section home-section--planner"
+      aria-labelledby="home-planner-title"
+    >
       <div class="home-planner">
         <header class="home-section__header">
           <p class="home-section__eyebrow">Interacción real</p>
           <h2 id="home-planner-title" class="home-section__title">Reparte tu presupuesto</h2>
           <p class="home-section__lead">
-            El mismo cálculo que usa la app, en vivo: mueve el importe y observa cómo
-            se reparten las categorías y cuánto queda libre.
+            El mismo cálculo que usa la app, en vivo: mueve el importe y observa cómo se reparten
+            las categorías y cuánto queda libre.
           </p>
         </header>
 
