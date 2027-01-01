@@ -14,7 +14,8 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "oxfmt src/"
+    "format": "oxfmt src/",
+    "prepare": "husky"
   },
   "dependencies": {
     "vue": "^3.5.47",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tsconfig/node26": "^26.0.2",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
@@ -31,19 +33,26 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
+    "clsx": "^2.1.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-oxlint": "~1.97.0",
     "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-vue": "~10.13.0",
+    "husky": "^9.1.7",
     "jiti": "^2.7.0",
     "jsdom": "^31.0.1",
+    "lint-staged": "^17.7.1",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.82.0",
     "oxlint": "~1.97.0",
+    "postcss": "^8.5.35",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "npm:typescript-native-bridge@latest",
     "vite": "^8.4.2",
     "vite-plugin-vue-devtools": "^8.2.1",
+    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.1"
@@ -53,5 +62,10 @@
   },
   "overrides": {
     "typescript": "$typescript"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "eslint --fix"
+    ]
   }
 }
