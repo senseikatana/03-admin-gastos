@@ -1,0 +1,13 @@
+@use 'sass:color';
+@use 'sass:math';
+@use 'variables' as *;
+
+/// Convierte píxeles a rem usando 16px como base.
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+
+/// Aplica transparencia a un color hexadecimal.
+@function alpha($color, $opacity) {
+  @return color.change($color, $alpha: $opacity);
+}

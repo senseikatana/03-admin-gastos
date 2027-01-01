@@ -1,0 +1,33 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Control de Gastos — hoja de estilos principal
+// Compila a `main.css` en el build de Vite.
+//
+// Orden de carga (importa en cascada en este orden):
+//   1. Tailwind CSS v4 (preflight + utilidades)
+//   2. chore/   — tokens de marca, funciones, mixins, base de elementos
+//   3. layout/  — estructura de página (app, header, nav, contenido)
+//   4. components/ — estilos por componente
+//   5. utilities/  — utilidades transversales
+// ─────────────────────────────────────────────────────────────────────────────
+
+// 1. Tailwind CSS
+@use 'tailwindcss';
+
+// 2. chore
+@use 'chore/theme';
+@use 'chore/root';
+
+// 3. layout
+@use 'layout/app';
+@use 'layout/header';
+@use 'layout/nav';
+@use 'layout/content';
+
+// 4. components
+@use 'components/button';
+@use 'components/greetings';
+@use 'components/welcome-item';
+
+// 5. utilities
+@use 'utilities/accessibility';
+@use 'utilities/typography';

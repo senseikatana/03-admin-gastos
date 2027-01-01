@@ -1,0 +1,22 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+#app {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+@include breakpoint-above($breakpoint-lg) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+    padding: 0 $spacing-lg;
+  }
+}

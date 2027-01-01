@@ -1,0 +1,29 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+.site-header {
+  line-height: 1.5;
+}
+
+.site-header__logo {
+  display: block;
+  margin: 0 auto $spacing-xl;
+}
+
+@include breakpoint-above($breakpoint-lg) {
+  .site-header {
+    display: flex;
+    place-items: center;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .site-header__logo {
+    margin: 0 $spacing-lg 0 0;
+  }
+
+  .site-header__wrapper {
+    display: flex;
+    place-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

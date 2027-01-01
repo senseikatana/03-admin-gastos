@@ -1,0 +1,12 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+#main-content {
+  min-width: 0;
+}
+
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}

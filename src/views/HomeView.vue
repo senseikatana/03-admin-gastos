@@ -3,7 +3,7 @@ import TheWelcome from '../components/TheWelcome.vue'
 </script>
 
 <template>
-  <main>
+  <main id="main-content" tabindex="-1">
     <TheWelcome />
   </main>
 </template>

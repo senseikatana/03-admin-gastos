@@ -1,0 +1,37 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+.site-nav {
+  width: 100%;
+  font-size: $font-size-xs;
+  text-align: center;
+  margin-top: $spacing-xl;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: 0 $spacing-md;
+  border-left: 1px solid var(--color-border);
+}
+
+.site-nav__link:first-of-type {
+  border-left: 0;
+}
+
+.site-nav__link.router-link-exact-active {
+  color: var(--color-text);
+}
+
+.site-nav__link.router-link-exact-active:hover {
+  background-color: transparent;
+}
+
+@include breakpoint-above($breakpoint-lg) {
+  .site-nav {
+    text-align: left;
+    margin-left: -$spacing-md;
+    font-size: $font-size-base;
+    padding: $spacing-md 0;
+    margin-top: $spacing-md;
+  }
+}

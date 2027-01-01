@@ -1,0 +1,29 @@
+@use '../chore/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition:
+    color $transition-duration,
+    background-color $transition-duration,
+    border-color $transition-duration;
+}
+
+.btn--link {
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.btn--link:hover {
+  background-color: $color-link-hover-bg;
+}

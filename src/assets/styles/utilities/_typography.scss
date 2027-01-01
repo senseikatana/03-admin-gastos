@@ -1,0 +1,13 @@
+@use '../chore/variables' as *;
+
+.text-brand {
+  color: var(--color-link);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-inverse {
+  color: var(--color-text-inverse);
+}

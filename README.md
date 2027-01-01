@@ -73,3 +73,41 @@ bun test:e2e --debug
 ```sh
 bun lint
 ```
+
+## Estilos (SCSS + Tailwind CSS v4)
+
+`src/assets/styles/main.scss` es la hoja principal: se compila a `assets/main.css`
+en el build. Todo lo demás son parciales organized por función:
+
+```text
+src/assets/styles/
+├── main.scss              # punto de entrada (@use de todos los parciales)
+├── chore/                 # base transversal
+│   ├── _variables.scss    # tokens de marca (fuente de verdad)
+│   ├── _functions.scss    # funciones Sass (rem, alpha)
+│   ├── _mixins.scss       # mixins (breakpoints, focus ring, surface)
+│   ├── _theme.scss        # puente de tokens hacia Tailwind (@theme)
+│   └── _root.scss         # custom properties + estilos base de etiquetas
+├── layout/                # estructura de página
+│   ├── _app.scss          # #app
+│   ├── _header.scss       # .site-header
+│   ├── _nav.scss          # .site-nav
+│   └── _content.scss      # #main-content
+├── components/            # estilos por componente
+│   ├── _button.scss
+│   ├── _greetings.scss
+│   └── _welcome-item.scss
+└── utilities/             # utilidades transversales
+    ├── _accessibility.scss # .skip-link, .visually-hidden
+    └── _typography.scss    # .text-brand, .text-muted, .text-inverse
+```
+
+Reglas:
+
+- Los estilos globales viven en los parciales; los componentes `.vue` no
+  llevan `<style>` salvo casos aislados.
+- Cada parcial importa lo que necesita con `@use '../chore/variables' as *;`.
+- Tailwind se carga primero (`@use 'tailwindcss'`), de modo que las utilidades
+  disponibles son `bg-primary`, `text-muted`, `rounded-md`, etc.
+- La identidad visual (paleta, tipografía, uso) está documentada en
+  [`docs/brand-guidelines.md`](docs/brand-guidelines.md).

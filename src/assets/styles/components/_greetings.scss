@@ -1,0 +1,25 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+.greetings {
+  text-align: center;
+}
+
+.greetings__title {
+  font-weight: $font-weight-medium;
+  font-size: $font-size-2xl;
+  position: relative;
+  top: -10px;
+  color: var(--color-link);
+}
+
+.greetings__subtitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+}
+
+@include breakpoint-above($breakpoint-lg) {
+  .greetings {
+    text-align: left;
+  }
+}

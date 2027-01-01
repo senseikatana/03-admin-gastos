@@ -1,0 +1,24 @@
+@use '../chore/mixins' as *;
+@use '../chore/variables' as *;
+
+// Enlace de salto: oculto hasta recibir el foco.
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: $spacing-sm $spacing-md;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: 0 0 $radius-sm 0;
+  transform: translateY(-120%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+// Contenido solo para lectores de pantalla.
+.visually-hidden {
+  @include visually-hidden;
+}
