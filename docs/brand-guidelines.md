@@ -24,8 +24,8 @@ Los breakpoints se expresan en `em` porque en media queries `1em` equivale a
 16px (el tamaño de fuente inicial, no el de la raíz): `30em` = 480px,
 `48em` = 768px, `64em` = 1024px, `80em` = 1280px.
 
-Las alturas de pantalla usan `dvh` (`100dvh`) con fallback `100vh`, para que
-respondan a la barra de direcciones en móviles.
+Las alturas de pantalla usan siempre `dvh` (`100dvh`), sin fallback `vh`: así
+responden a la barra de direcciones en móviles.
 
 ## Rampas de color (50 → 900)
 
@@ -114,6 +114,34 @@ Y neutros de interfaz:
 Modo oscuro vía `prefers-color-scheme`: las superficies y los textos se
 redefinen en `chore/_root.scss`, manteniendo la misma jerarquía de marca. Los
 enlaces pasan a `--color-primary-300` para conservar el contraste.
+
+## Clases, ids y tokens disponibles
+
+El SCSS se compila **just in time**: al bundle solo llegan las reglas cuyas
+clases/ids aparecen en los `.vue`/`.html`. El inventario completo está en:
+
+```sh
+bun run styles:list           # clases, ids, tags y custom properties
+bun run styles:list -- --used # solo los que están en uso
+bun run styles:list -- --json # salida JSON
+```
+
+Cada clase indica el fichero SCSS donde se define. El CSS compilado sin
+comprimir (para leerlo entero) se genera con:
+
+```sh
+bun run styles:css            # dist/css/main.expanded.css
+```
+
+La versión ofuscada/minificada es la de producción (`bun run build`).
+
+Convenciones:
+
+- Clases de bloque en BEM: `.site-header`, `.site-header__logo`.
+- Modificadores: `.btn--link`.
+- Utilidades transversales: `.skip-link`, `.visually-hidden`, `.text-brand`,
+  `.text-muted`, `.text-inverse`.
+- Los ids se reservan para puntos de anclaje de la página (`#main-content`).
 
 ## Tipografía
 

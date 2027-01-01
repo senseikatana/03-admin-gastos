@@ -16,6 +16,8 @@
     "lint:eslint": "eslint . --fix --cache",
     "format": "oxfmt src/",
     "palette:gen": "node scripts/palette.gen.mjs",
+    "styles:list": "node scripts/styles-list.mjs",
+    "styles:css": "node scripts/styles-css.mjs",
     "prepare": "husky"
   },
   "dependencies": {

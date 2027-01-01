@@ -101,6 +101,13 @@ src/assets/styles/
 └── utilities/             # utilidades transversales
     ├── _accessibility.scss # .skip-link, .visually-hidden
     └── _typography.scss    # .text-brand, .text-muted, .text-inverse
+
+build/scss-jit/             # motor JIT del SCSS (podado por contenido)
+├── plugin.mjs              # plugin de PostCSS que poda las reglas sin uso
+├── prune.mjs               # poda del AST de PostCSS
+├── scan.mjs                # escaneo del contenido (.vue/.html)
+├── selectors.mjs           # análisis de selectores (clases, ids, tags)
+└── vite.mjs                # invalidación del CSS en desarrollo
 ```
 
 Reglas:
@@ -116,6 +123,38 @@ Reglas:
   disponibles son `bg-primary-500`, `text-muted`, `rounded-md`, etc.
 - La identidad visual (paleta, tipografía, uso) está documentada en
   [`docs/brand-guidelines.md`](docs/brand-guidelines.md).
+
+### Catálogo de estilos (JIT)
+
+El SCSS se compila **just in time**, como Tailwind: al bundle solo llegan las
+reglas cuyas clases/ids aparecen en los `.vue`/`.html`. Para saber qué puedes
+usar:
+
+```sh
+bun run styles:list          # clases, ids, tags y custom properties + origen
+bun run styles:list -- --used   # solo lo que se usa
+bun run styles:list -- --unused # solo lo que no se usa (el JIT lo elimina)
+bun run styles:list -- --json   # salida JSON
+```
+
+Y para leer el CSS compilado **sin comprimir** (de arriba abajo):
+
+```sh
+bun run styles:css           # escribe dist/css/main.expanded.css
+bun run styles:css -- --print
+```
+
+El CSS ofuscado/minificado es el de producción: `bun run build`.
+
+Detalles del motor:
+
+- El contenido se lee de `index.html`, `src/**/*.vue` y `src/**/*.html`
+  (`DEFAULT_CONTENT` en `build/scss-jit/scan.mjs`).
+- Una regla se conserva si alguna de sus clases/ids aparece en el contenido;
+  las reglas de elemento (`body`, `a`, `*`) se conservan siempre.
+- Las capas (`@layer`) no se tocan: ahí vive Tailwind, que ya aplica su JIT.
+- La búsqueda es textual (como la de Tailwind): cubre clases estáticas y
+  dinámicas; puede sobre-estimar el uso, nunca sub-estimarlo.
 
 ### Paleta
 
