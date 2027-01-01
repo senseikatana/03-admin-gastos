@@ -20,10 +20,14 @@ describe('AppPreview', () => {
 
     expect(wrapper.find('.preview__total-value').text()).toContain('742,35\u00A0\u20AC')
 
-    await wrapper.findAll('.preview__tab')[1].trigger('click')
+    const ingresos = wrapper.findAll('.preview__tab').find((tab) => tab.text() === 'Ingresos')
+
+    expect(ingresos).toBeDefined()
+
+    await ingresos?.trigger('click')
 
     expect(wrapper.find('.preview__total-value').text()).toContain('2450,00\u00A0\u20AC')
-    expect(wrapper.findAll('.preview__tab')[1].attributes('aria-pressed')).toBe('true')
+    expect(ingresos?.attributes('aria-pressed')).toBe('true')
   })
 })
 
